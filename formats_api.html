@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="ordi.css">
+    <title>Expertise - architecture API</title>
+</head>
+<body>
+    <style>
+body {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+}
+
+header {
+    display: flex;
+    height: 70px;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    background-color: white;
+}
+
+header h1 { color: #5d2a2a; }
+
+nav {
+    height: 60px;
+    background-color: #e63946;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    padding: 0;
+}
+
+nav ul a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+nav ul a.active { border-bottom: 2px solid white; }
+
+.hero-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.content-container {
+    max-width: 800px; 
+    margin: -50px auto 50px auto; 
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.article-title {
+    color: #e63946;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.article-text h2 {
+    color: #5d2a2a;
+    margin-top: 30px;
+}
+
+.article-text p {
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: justify;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+    </style>
+    <header>
+        <h1>Expertise API</h1>
+    </header>
+
+    <nav>
+      <ul>
+      <li><a href="index.html">Accueil</a></li>  
+         <li><a href="notions_api.html">notion de base</a></li>
+        <li><a href="formats_api.html" class="active" >les type d'architecture</a></li>
+        <li><a href="projet_securite.html" >lSécurité & Authentification</a></li>
+      </ul>
+      </ul>
+    </nav>
+
+   <main>
+    <div class="hero-image">
+        <img src="json_format.png" alt="Architecture des API et formats de données">
+    </div>
+<article class="content-container">
+    <h1 class="article-title">Architectures et Formats : La Guerre des Données</h1>
+    
+    <div class="article-text">
+        <p>Pour qu'une API fonctionne, elle doit suivre une architecture (le plan de construction) et utiliser un format (la langue). Au fil des années, plusieurs standards se sont affrontés pour dominer le Web.</p>
+
+        <h2>Les Différentes Architectures : SOAP vs REST vs GraphQL</h2>
+        <p>Il existe trois grandes façons de construire une API, chacune avec sa propre philosophie :</p>
+        <ul>
+            <li><strong>SOAP (Simple Object Access Protocol) :</strong> Le doyen. Très rigide et sécurisé, il utilise exclusivement le format XML. Il est lourd et complexe, utilisé surtout par les banques.</li>
+            <li><strong>REST (Representational State Transfer) :</strong> Le champion actuel. Créé pour être léger et rapide, il utilise les verbes HTTP (GET, POST). C'est le standard du Web moderne.</li>
+            <li><strong>GraphQL (2015) :</strong> Le nouveau venu créé par Facebook. Il permet de demander précisément ce dont on a besoin, ni plus, ni moins, évitant ainsi de charger trop de données.</li>
+        </ul>
+
+        <h2>Le Duel des Formats : XML vs JSON</h2>
+        <p>Pendant longtemps, le <strong>XML</strong> (proche du HTML) était partout. Mais le <strong>JSON</strong> l'a détrôné pour une raison simple : la <strong>lisibilité</strong>. Le JSON est plus léger, plus rapide à analyser pour un smartphone, et ressemble naturellement aux objets utilisés en programmation (JavaScript, Python, Swift).</p>
+
+        <h2>Pourquoi REST/JSON est-il le plus utilisé en 2026 ?</h2>
+        <p>Le duo <strong>REST + JSON</strong> s'est imposé comme le standard pour trois raisons :
+            <ul>
+                <li><strong>Simplicité :</strong> N'importe quel développeur peut comprendre une requête REST en quelques minutes.</li>
+                <li><strong>Performance :</strong> Le JSON consomme très peu de données mobiles, ce qui est crucial en Côte d'Ivoire où la connexion peut être instable.</li>
+                <li><strong>Compatibilité :</strong> Tous les navigateurs et tous les systèmes mobiles (Android/iOS) le supportent nativement.</li>
+            </ul>
+        </p>
+
+        <h2>Utilité dans notre projet de sécurité</h2>
+        <p>Dans notre application de prédiction de risques, l'architecture choisie impacte directement l'efficacité :</p>
+        <table>
+            <tr>
+                <th>Action</th>
+                <th>Méthode HTTP</th>
+                <th>Utilité</th>
+            </tr>
+            <tr>
+                <td>Récupérer la météo</td>
+                <td><strong>GET</strong></td>
+                <td>Lecture des données météo en temps réel.</td>
+            </tr>
+            <tr>
+                <td>Signaler une agression</td>
+                <td><strong>POST</strong></td>
+                <td>Envoi d'une alerte vers le serveur central.</td>
+            </tr>
+            <tr>
+                <td>Mettre à jour un statut</td>
+                <td><strong>PUT</strong></td>
+                <td>Actualisation de l'état de sécurité d'une zone.</td>
+            </tr>
+        </table>
+
+        <h2>Conclusion : L'efficacité avant tout</h2>
+        <p>En 2026, l'enjeu n'est plus seulement de transmettre des données, mais de le faire avec la plus faible <strong>latence</strong> possible. Pour protéger un citoyen, chaque milliseconde compte. C'est pourquoi le choix du <strong>JSON</strong> via une architecture <strong>REST</strong> reste la solution la plus fiable pour transformer une simple information en une intervention rapide.</p>
+    </div>
+</article>
+    <footer>
+        <p>Copyright 2026 - Simplon Côte d'Ivoire - Toute reproduction interdite</p>
+    </footer>
+</main>
+    <footer>
+        <p>Copyright 2026 - Simplon Côte d'Ivoire - Toute reproduction interdite</p>
+    </footer>
+</body>
+</html>

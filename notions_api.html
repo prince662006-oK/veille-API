@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="ordi.css">
+    <title>Expertise - smartphone</title>
+</head>
+<body>
+    <style>
+body {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+}
+
+header {
+    display: flex;
+    height: 70px;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    background-color: white;
+}
+
+header h1 { color: #5d2a2a; }
+
+nav {
+    height: 60px;
+    background-color: #e63946;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    padding: 0;
+}
+
+nav ul a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul a.active { border-bottom: 2px solid white; }
+
+.hero-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.content-container {
+    max-width: 800px; 
+    margin: -50px auto 50px auto; 
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.article-title {
+    color: #e63946;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.article-text h2 {
+    color: #5d2a2a;
+    margin-top: 30px;
+}
+
+.article-text p {
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: justify;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+    </style>
+    <header>
+        <h1>Expertise API</h1>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>  
+         <li><a href="notions_api.html" class="active">notion de base</a></li>
+        <li><a href="formats_api.html" >les type d'architecture</a></li>
+        <li><a href="projet_securite.html" >lSécurité & Authentification</a></li>
+      </ul>
+    </nav>
+  <main>
+    <div class="hero-image">
+        <img src="api_concept.jpg" alt="Architecture des API Web">
+    </div>
+
+<article class="content-container">
+    <h1 class="article-title">Les API : Le Cœur Invisible du Web Moderne</h1>
+    
+    <div class="article-text">
+        <p>Une <strong>API</strong> (Interface de Programmation d’Applications) est le pont technologique qui permet à deux logiciels de communiquer. Sans elle, votre smartphone ne pourrait ni afficher la météo, ni consulter vos réseaux sociaux, car il serait incapable de demander des informations aux serveurs distants.</p>
+        
+        
+
+        <h2>Le Cycle Requête-Réponse</h2>
+        <p>Le fonctionnement d'une API repose sur un échange formalisé entre un client (votre app) et un serveur. Cet échange utilise le protocole <strong>HTTP</strong> et se décline en deux actions majeures :</p>
+        <ul>
+            <li><strong>La Demande (Request) :</strong> L'application envoie une requête vers une URL spécifique (appelée <em>Endpoint</em>).</li>
+            <li><strong>La Réponse (Response) :</strong> Le serveur renvoie les données demandées, généralement au format <strong>JSON</strong>, une structure légère et facile à lire pour le code.</li>
+        </ul>
+
+        <h2>L'Architecture REST et le Format JSON</h2>
+        <p>Aujourd'hui, la norme est l'architecture <strong>REST</strong>. Elle est appréciée pour sa simplicité et sa rapidité. Dans ce système, les données voyagent comme ceci :</p>
+        <blockquote>
+            <code>
+                { <br>
+                &nbsp;&nbsp;"ville": "Man", <br>
+                &nbsp;&nbsp;"temperature": 28, <br>
+                &nbsp;&nbsp;"condition": "Ciel dégagé" <br>
+                }
+            </code>
+        </blockquote>
+        <p>C'est ce formalisme qui permet à une application développée en <strong>Kotlin</strong> de comprendre instantanément des données envoyées par un serveur tournant sous un langage totalement différent.</p>
+
+        
+
+        <h2>Sécurité et API Keys</h2>
+        <p>Parce qu'elles ouvrent des portes vers des bases de données, les API publiques utilisent des <strong>clés API</strong> (API Keys). Ce sont des signatures numériques uniques qui permettent de :</p>
+        <ul>
+            <li><strong>Identifier l'auteur :</strong> Savoir qui fait la demande.</li>
+            <li><strong>Limiter les abus :</strong> Empêcher qu'un utilisateur ne surcharge le serveur par des milliers de requêtes (<em>Rate Limiting</em>).</li>
+            <li><strong>Protéger les données :</strong> S'assurer que seules les personnes autorisées accèdent aux informations sensibles.</li>
+        </ul>
+
+        <h2>L'API au service de la sécurité en Côte d'Ivoire</h2>
+        <p>Pour notre projet "Prédiction du risque d'agression", l'API est l'élément central. Elle joue trois rôles vitaux :
+            <ul>
+                <li><strong>Agrégation :</strong> Elle rassemble les données de l'API Météo et de l'API de Géolocalisation.</li>
+                <li><strong>Intelligence :</strong> Elle transmet ces données à l'IA pour analyse.</li>
+                <li><strong>Alerte :</strong> Elle renvoie le verdict de sécurité vers le smartphone de l'utilisateur en moins d'une seconde.</li>
+            </ul>
+        Maîtriser les API, c'est posséder la clé pour interconnecter le monde et créer des solutions technologiques qui sauvent des vies.</p>
+    </div>
+</article>
+
+    <footer>
+        <p>Copyright 2026 - Expertise API - Toute reproduction interdite</p>
+    </footer>
+</main>
+
+    <footer>
+        <p>Copyright 2026 - Simplon Côte d'Ivoire - Toute reproduction interdite</p>
+    </footer>
+</body>
+</html>
